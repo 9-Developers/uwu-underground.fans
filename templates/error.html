@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="error-page">
+  <p class="error-code">{{ status_code }}</p>
+  <h1>{{ heading }}</h1>
+  <p>{{ message }}</p>
+  <p><a href="/wiki/Main_Page">Go to the main page</a> or <a href="/wiki/Special:AllPages">browse all pages</a>.</p>
+</section>
+{% endblock %}

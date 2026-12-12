@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="article license-notices">
+  <header class="article-header">
+    <h1>Open-source licenses</h1>
+  </header>
+  <p>This site is built with open-source software. Thank you to its authors and contributors.</p>
+  <section aria-labelledby="browser-licenses">
+    <h2 id="browser-licenses">Browser assets</h2>
+    <pre>{{ nine_dev_site_lib::THIRD_PARTY_NOTICES }}</pre>
+  </section>
+</article>
+{% endblock %}

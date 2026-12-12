@@ -1,0 +1,35 @@
+use std::path::{Path, PathBuf};
+
+use nine_dev_site_build::{
+    catalog::{
+        self,
+        Registration::{Directory, File},
+    },
+    tailwind,
+};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    for input in [
+        "src/style",
+        "templates",
+        "public",
+        "content",
+        "tests/content",
+    ] {
+        println!("cargo:rerun-if-changed={input}");
+    }
+    let out = PathBuf::from(std::env::var_os("OUT_DIR").ok_or("missing OUT_DIR")?);
+    tailwind::write_catppuccin_aliases(Path::new("src/style/catppuccin.aliases.css"))?;
+    tailwind::compile(
+        Path::new("src/style/main.css"),
+        Path::new("public/main.css"),
+        &out.join("main.css"),
+    )?;
+
+    catalog::write(
+        Path::new("public"),
+        &out.join("public_assets.rs"),
+        &[File("main.css"), Directory("images")],
+    )?;
+    Ok(())
+}

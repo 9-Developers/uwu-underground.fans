@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="mocha">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block description %}The community wiki for UwU Underground{% endblock %}">
+  <title>{{ title }} | UwU Underground Wiki</title>
+  <link rel="icon" href="{{ crate::static_assets::static_url("images/logo.svg") }}" type="image/svg+xml">
+  <script src="{{ nine_dev_site_lib::switcher::JS.url }}"></script>
+  <link rel="stylesheet" href="{{ nine_dev_site_lib::assets::theme::PALETTE.url }}">
+  <link rel="stylesheet" href="{{ crate::static_assets::static_url("main.css") }}">
+  <link rel="stylesheet" href="{{ nine_dev_site_lib::switcher::CSS.url }}">
+</head>
+
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/wiki/Main_Page">
+        <img src="{{ crate::static_assets::static_url("images/logo.svg") }}" alt="" width="40" height="40">
+        <span>UwU Underground Wiki</span>
+      </a>
+
+      <form class="site-search" role="search" action="/wiki/Special:Search" method="get">
+        <label class="sr-only" for="site-search-query">Search the wiki</label>
+        <input id="site-search-query" type="search" name="query" value="{{ layout.query }}"
+               placeholder="Search the wiki" maxlength="200">
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="settings">
+        {{ nine_dev_site_lib::switcher::ThemeSwitcher::default()|safe }}
+      </div>
+    </div>
+  </header>
+
+  <div class="wiki-shell">
+    <aside class="wiki-sidebar">
+      <nav aria-label="Wiki navigation">
+        <h2>Navigate</h2>
+        <ul>
+          <li><a href="/wiki/Main_Page">Main page</a></li>
+          <li><a href="/wiki/Special:AllPages">All pages</a></li>
+          <li><a href="/wiki/Special:Categories">Categories</a></li>
+        </ul>
+        {% if !layout.categories.is_empty() %}
+        <h2>Categories</h2>
+        <ul>
+          {% for category in layout.categories %}
+          <li><a href="{{ category.href }}">{{ category.name }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </nav>
+    </aside>
+
+    <main id="content" class="wiki-main" tabindex="-1">{% block content %}{% endblock %}</main>
+  </div>
+
+  <footer class="site-footer">
+    <p>UwU Underground Wiki is a fan-run community project.</p>
+    <p>
+      <a href="/licenses">Open-source licenses</a>
+      · <a href="https://github.com/9-Developers/uwu-underground.fans/issues">Report a problem</a>
+      · <a href="https://git.9dev.tech/9-Developers/uwu-underground.fans">Source code</a>
+    </p>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+# AGENTS.md — uwu-underground.fans
+
+## Product
+
+A Fandom-style community wiki for UwU Underground. Pages are Markdown files in
+`content/wiki/`, reviewed through git and compiled into the executable. There
+are no accounts, database, or in-browser editing yet.
+
+Track work in Linear under **9 Developers (9DEV)**.
+
+## Commands
+
+| Command                                              | Purpose                          |
+| ---------------------------------------------------- | -------------------------------- |
+| `cargo run --locked`                                 | Build and start the local server |
+| `cargo fmt --all`                                    | Format Rust                      |
+| `cargo clippy --all-targets --locked -- -D warnings` | Strict lint checks               |
+| `cargo test --locked --all-targets`                  | Run tests                        |
+
+`build.rs` requires `tailwindcss` on `PATH`. Install the pinned CLI into the
+ignored `node_modules/` with
+`npm install --no-save --no-package-lock @tailwindcss/cli@4.3.5 tailwindcss@4.3.5`
+and add `node_modules/.bin` to `PATH`; the npm CLI only resolves `tailwindcss`
+from the project directory. Commit `Cargo.lock` and the generated
+`public/main.css`; CI fails if the CSS is stale.
+
+To test against a local `9dev-site-lib` checkout, add a `[patch.crates-io]`
+config like `fulla.fyi/dev/local-site-lib.toml` and pass it with `--config`.
+
+## Architecture
+
+- `src/main.rs`: `.env` loading, telemetry, and the server via `nine_dev_site_lib::server`.
+- `src/wiki/`: content loading (`mod.rs`), Markdown rendering (`markdown.rs`),
+  and title/slug rules (`title.rs`). All content is validated at startup and in
+  tests; invalid content must fail loudly with its file path.
+- `src/route/`: Axum routes. `/wiki/{title}` dispatches articles, `Category:`,
+  and `Special:` pages. Non-canonical titles 308-redirect to their slug.
+- `templates/`: Askama pages; `base.html` holds the header, sidebar, and footer.
+- `src/style/main.css`: Tailwind source. Edit this, not `public/main.css`.
+- `public/`: embedded assets. Everything under `public/images/` is fingerprinted
+  automatically; register other files in `build.rs`.
+- `tests/content/`: invalid content fixtures for loader tests.
+
+## Conventions
+
+- Titles follow MediaWiki rules: spaces become underscores, the first letter is
+  capitalized, the rest is case-sensitive. Slugs are limited to ASCII
+  letters, digits, and `_-().,'!`. Only `Category:` and `Special:` namespaces
+  exist, and content files cannot use them.
+- Markdown raw HTML is rendered as text. Links must be relative or use
+  `http`, `https`, or `mailto`. Images must be files under `public/`. Keep these
+  rules: content is trusted only as far as review allows.
+- Keep generated listings and search in Rust; templates use Askama escaping and
+  only `page.html` is marked `safe`.
+- `/health` is excluded from request telemetry by `nine_dev_site_lib`.
+- The manifest forbids unsafe code and denies `unwrap` and `expect`.
+- Placeholder content in `content/wiki/` must not invent facts about the
+  community; mark unwritten sections clearly.
+
+## CI
+
+`.forgejo/workflows/build.yml` runs on `rust/freebsd/amd64`: formatting, Clippy,
+tests, a locked build, the generated CSS check, and the pinned `9dev-site-lib`
+OTLP smoke check. `security.yml` and `release.yml` come from the Template
+repository. No deployment workflow exists yet.

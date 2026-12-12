@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="article">
+  <header class="article-header">
+    <h1>Search</h1>
+  </header>
+
+  <form class="search-form" role="search" action="/wiki/Special:Search" method="get">
+    <label for="search-page-query">Search for</label>
+    <input id="search-page-query" type="search" name="query" value="{{ query }}" maxlength="200">
+    <button type="submit">Search</button>
+  </form>
+
+  {% if !query.is_empty() %}
+  {% if results.is_empty() %}
+  <p>No pages match “{{ query }}”.</p>
+  {% else %}
+  <p>{{ results.len() }} {% if results.len() == 1 %}result{% else %}results{% endif %} for “{{ query }}”.</p>
+  <ul class="page-list">
+    {% for item in results %}
+    <li>
+      <a href="{{ item.href }}">{{ item.title }}</a>
+      {% if !item.detail.is_empty() %}<p>{{ item.detail }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% endif %}
+</article>
+{% endblock %}

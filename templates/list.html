@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="article">
+  <header class="article-header">
+    <h1>{{ title }}</h1>
+  </header>
+  <p>{{ intro }}</p>
+  <ul class="page-list">
+    {% for item in items %}
+    <li>
+      <a href="{{ item.href }}">{{ item.title }}</a>
+      {% if !item.detail.is_empty() %}<p>{{ item.detail }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</article>
+{% endblock %}

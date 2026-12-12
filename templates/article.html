@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block description %}{% if page.summary.is_empty() %}{{ page.title }} on the UwU Underground Wiki{% else %}{{ page.summary }}{% endif %}{% endblock %}
+
+{% block content %}
+<article class="article">
+  <header class="article-header">
+    <h1>{{ page.title }}</h1>
+  </header>
+
+  {% if let Some(infobox) = page.infobox %}
+  <aside class="infobox" aria-label="{{ infobox.title }} summary">
+    <h2>{{ infobox.title }}</h2>
+    {% if let Some(image) = infobox.image %}
+    <figure>
+      <img src="{{ image.url }}" alt="{{ image.alt }}">
+      {% if let Some(caption) = infobox.caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+    {% if !infobox.rows.is_empty() %}
+    <dl>
+      {% for row in infobox.rows %}
+      <div>
+        <dt>{{ row.label }}</dt>
+        <dd>{{ row.value }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    {% endif %}
+  </aside>
+  {% endif %}
+
+  {% if page.toc.len() >= 2 %}
+  <nav class="toc" aria-labelledby="toc-heading">
+    <h2 id="toc-heading">Contents</h2>
+    <ol>
+      {% for entry in page.toc %}
+      <li class="toc-level-{{ entry.level }}"><a href="#{{ entry.id }}">{{ entry.text }}</a></li>
+      {% endfor %}
+    </ol>
+  </nav>
+  {% endif %}
+
+  <div class="article-body">{{ page.html|safe }}</div>
+
+  {% if !page.categories.is_empty() %}
+  <footer class="article-categories">
+    <h2>Categories</h2>
+    <ul>
+      {% for category in page.categories %}
+      <li><a href="{{ category.href }}">{{ category.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </footer>
+  {% endif %}
+</article>
+{% endblock %}
