@@ -78,6 +78,9 @@ tests, a locked build, the generated CSS check, and the pinned `9dev-site-lib`
 OTLP smoke check. `security.yml` and `release.yml` come from the Template
 repository. No deployment workflow exists yet.
 
-CI still lives in Forgejo Actions on the pull mirror. Whether mirror syncs
-trigger these workflows, and how GitHub pull requests get checks, is
-unresolved; do not change CI until that is decided.
+CI still lives in Forgejo Actions on the pull mirror, so GitHub pull requests
+currently run no build or security checks. This is a known, accepted gap: a
+separate project will report Forgejo checks on GitHub pull requests. Until it
+lands, run the formatting, Clippy, and test commands above locally before
+merging, and do not add GitHub workflows or otherwise change CI. Review
+findings about missing pull request checks need no further action.
