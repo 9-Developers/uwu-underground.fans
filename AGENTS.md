@@ -28,6 +28,7 @@ This repository reverses the usual 9 Developers hosting rules:
 | ---------------------------------------------------- | -------------------------------- |
 | `cargo run --locked`                                 | Build and start the local server |
 | `cargo fmt --all`                                    | Format Rust                      |
+| `cargo fmt --all -- --check`                         | Check formatting                 |
 | `cargo clippy --all-targets --locked -- -D warnings` | Strict lint checks               |
 | `cargo test --locked --all-targets`                  | Run tests                        |
 
@@ -81,6 +82,9 @@ repository. No deployment workflow exists yet.
 CI still lives in Forgejo Actions on the pull mirror, so GitHub pull requests
 currently run no build or security checks. This is a known, accepted gap: a
 separate project will report Forgejo checks on GitHub pull requests. Until it
-lands, run the formatting, Clippy, and test commands above locally before
-merging, and do not add GitHub workflows or otherwise change CI. Review
-findings about missing pull request checks need no further action.
+lands, check out the pull request's head commit before merging and run
+`cargo fmt --all -- --check`, Clippy, and the tests on it. If anything needs
+fixing, commit and push the fix to the pull request branch and check again;
+local fixes that are not pushed do not reach the merge. Do not add GitHub
+workflows or otherwise change CI. Review findings about missing pull request
+checks need no further action.
