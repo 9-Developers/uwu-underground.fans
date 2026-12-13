@@ -80,7 +80,7 @@ page covers the full syntax.
 
 ## Deployment
 
-Railway builds the site from the GitHub mirror. Merging to `main` deploys
+Railway builds the site from the GitHub repository. Merging to `main` deploys
 staging at `beta.uwu-underground.fans`; moving the `production` branch to a
 release tag deploys `uwu-underground.fans`. To roll back, redeploy an earlier
 deployment from the Railway dashboard.

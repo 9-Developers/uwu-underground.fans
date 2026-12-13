@@ -98,7 +98,7 @@ missing pull request checks need no further action.
 
 ## Deployment
 
-Railway builds and deploys from the GitHub mirror,
+Railway builds and deploys from the GitHub repository,
 `9-Developers/uwu-underground.fans`, with Railpack. `railpack.json` installs the
 pinned Tailwind CLI that `build.rs` needs; keep it in step with the CI pin.
 
