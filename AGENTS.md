@@ -82,10 +82,16 @@ repository. No deployment workflow exists yet.
 CI still lives in Forgejo Actions on the pull mirror, so GitHub pull requests
 currently run no build or security checks. This is a known, accepted gap: a
 separate project will report Forgejo checks on GitHub pull requests. Until it
-lands, check out the pull request's head commit before merging and run `cargo
-fmt --all -- --check`, Clippy, and the tests on it. The build regenerates
-`public/main.css`, so then run `git diff --exit-code -- public/main.css` to
-confirm the committed CSS is current. If anything needs fixing, commit and push
-the fix to the pull request branch and check again; local fixes that are not
-pushed do not reach the merge. Do not add GitHub workflows or otherwise change
-CI. Review findings about missing pull request checks need no further action.
+lands, verify each pull request before merging:
+
+1. Check out its head commit. `git status --porcelain` must print nothing; a
+   fresh checkout also works.
+2. Run `cargo fmt --all -- --check`, Clippy, and the tests.
+3. Run `git diff --exit-code -- public/main.css`. The build regenerates the
+   CSS, so a diff means the committed file is stale.
+4. If anything fails, commit and push the fix to the pull request branch and
+   start again from step 1. Local fixes that are not pushed do not reach the
+   merge.
+
+Do not add GitHub workflows or otherwise change CI. Review findings about
+missing pull request checks need no further action.
