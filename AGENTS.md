@@ -113,9 +113,11 @@ Pull requests opened on GitHub get PR environments based on staging.
 app service: build command, start command `./uwu_underground_fans`, `/health`
 healthcheck, restart policy, `RUST_LOG`, and `DEPLOYMENT_ENVIRONMENT`. It
 preserves the `OTEL_*` variables set in the dashboard. The service's GitHub
-source and branch, and its domains (port 8080), are set in the dashboard; the
-pinned CLI cannot register domains. No workflow applies the configuration; run
-`cd .railway && go test ./...`, then the commands below after changing it.
+source and branch are set in the dashboard. IaC does not manage domains;
+register them with `railway domain <domain> --port 8080 --environment <env>`
+and add the printed CNAME and TXT records to DNS. No workflow applies the
+configuration; run `cd .railway && go test ./...`, then the commands below
+after changing it.
 
 ```sh
 railway login
