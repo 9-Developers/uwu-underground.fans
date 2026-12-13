@@ -74,27 +74,18 @@ config like `fulla.fyi/dev/local-site-lib.toml` and pass it with `--config`.
 
 ## CI
 
-`.forgejo/workflows/build.yml` runs on `rust/freebsd/amd64`: formatting, Clippy,
-tests, a locked build, the generated CSS check, and the pinned `9dev-site-lib`
-OTLP smoke check. `security.yml` and `release.yml` come from the Template
-repository. Forgejo checks do not gate Railway deployments.
+CI runs in GitHub Actions on GitHub-hosted `ubuntu-24.04` runners; this
+repository has no Forgejo workflows. Pin actions by commit SHA and downloaded
+tools by version and SHA-256.
 
-CI still lives in Forgejo Actions on the pull mirror, so GitHub pull requests
-currently run no build or security checks. This is a known, accepted gap: a
-separate project will report Forgejo checks on GitHub pull requests. Until it
-lands, verify each pull request before merging:
+- `.github/workflows/build.yml`: formatting, Clippy, tests, a locked build, the
+  generated CSS check, and the pinned `9dev-site-lib` OTLP smoke check.
+- `.github/workflows/security.yml`: Gitleaks, Semgrep, and Trivy. Semgrep and
+  Trivy reports go to GitHub code scanning.
+- `.github/workflows/release.yml`: on a `vMAJOR.MINOR.PATCH` tag on `main`,
+  runs build and security, then creates the GitHub release.
 
-1. Check out its head commit. `git status --porcelain` must print nothing; a
-   fresh checkout also works.
-2. Run `cargo fmt --all -- --check`, Clippy, and the tests.
-3. Run `git diff --exit-code -- public/main.css`. The build regenerates the
-   CSS, so a diff means the committed file is stale.
-4. If anything fails, commit and push the fix to the pull request branch and
-   start again from step 1. Local fixes that are not pushed do not reach the
-   merge.
-
-Do not add GitHub workflows or otherwise change CI. Review findings about
-missing pull request checks need no further action.
+No deployment workflow exists; Railway deploys from GitHub (see below).
 
 ## Deployment
 

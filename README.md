@@ -2,9 +2,9 @@
 
 [![Discord](https://img.shields.io/discord/452233740408717313?color=b4befe&label=discord&labelColor=1e1e2e&logo=discord&style=flat)](https://discord.gg/KTgshSbEUU)
 [![License](https://img.shields.io/badge/License-BSD_3--Clause-89b4fa?labelColor=1e1e2e&logo=bsd&logoColor=white&style=flat)](https://opensource.org/license/bsd-3-clause)
-[![Build](https://git.9dev.tech/9-Developers/uwu-underground.fans/badges/workflows/build.yml/badge.svg?branch=main&event=push&label=Build&labelColor=1e1e2e&style=flat&logo=forgejo&logoColor=white)](https://git.9dev.tech/9-Developers/uwu-underground.fans/actions/workflows/build.yml)
-[![Security](https://git.9dev.tech/9-Developers/uwu-underground.fans/badges/workflows/security.yml/badge.svg?branch=main&event=push&label=Security&labelColor=1e1e2e&style=flat&logo=trivy&logoColor=white)](https://git.9dev.tech/9-Developers/uwu-underground.fans/actions/workflows/security.yml)
-[![Release](https://git.9dev.tech/9-Developers/uwu-underground.fans/badges/release.svg?color=cba6f7&labelColor=1e1e2e&style=flat&logo=codeberg&logoColor=white)](https://git.9dev.tech/9-Developers/uwu-underground.fans/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/9-Developers/uwu-underground.fans/build.yml?branch=main&event=push&label=Build&labelColor=1e1e2e&style=flat&logo=githubactions&logoColor=white)](https://github.com/9-Developers/uwu-underground.fans/actions/workflows/build.yml)
+[![Security](https://img.shields.io/github/actions/workflow/status/9-Developers/uwu-underground.fans/security.yml?branch=main&event=push&label=Security&labelColor=1e1e2e&style=flat&logo=trivy&logoColor=white)](https://github.com/9-Developers/uwu-underground.fans/actions/workflows/security.yml)
+[![Release](https://img.shields.io/github/v/release/9-Developers/uwu-underground.fans?color=cba6f7&label=Release&labelColor=1e1e2e&style=flat&logo=github&logoColor=white)](https://github.com/9-Developers/uwu-underground.fans/releases)
 
 A fan-run wiki for the UwU Underground community, served at
 `uwu-underground.fans`. Pages are Markdown files compiled into a single Rust

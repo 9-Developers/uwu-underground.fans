@@ -18,6 +18,8 @@ and this project adheres to
 
 ### Changed
 
+- CI moved from Forgejo Actions to GitHub Actions.
+
 ### Deprecated
 
 ### Fixed
