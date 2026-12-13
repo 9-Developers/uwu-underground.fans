@@ -6,7 +6,21 @@ A Fandom-style community wiki for UwU Underground. Pages are Markdown files in
 `content/wiki/`, reviewed through git and compiled into the executable. There
 are no accounts, database, or in-browser editing yet.
 
-Track work in Linear under **9 Developers (9DEV)**.
+Track work in the **uwu-underground.fans** Linear project under
+**9 Developers (9DEV)**.
+
+## Remotes
+
+This repository reverses the usual 9 Developers hosting rules:
+
+- GitHub (`github.com/9-Developers/uwu-underground.fans`) is the source of
+  truth. `origin` points there; push branches and `main` to GitHub only.
+- Pull requests are opened, reviewed, and merged on GitHub.
+- Forgejo (`git.9dev.tech/9-Developers/uwu-underground.fans`) is a pull mirror
+  that syncs from GitHub every 8 hours. Never push to it; it rejects pushes and
+  overwrites local changes on sync.
+- Link to GitHub for source, issues, and package metadata. Forgejo links are
+  only for its CI badges and Actions runs.
 
 ## Commands
 
@@ -63,3 +77,7 @@ config like `fulla.fyi/dev/local-site-lib.toml` and pass it with `--config`.
 tests, a locked build, the generated CSS check, and the pinned `9dev-site-lib`
 OTLP smoke check. `security.yml` and `release.yml` come from the Template
 repository. No deployment workflow exists yet.
+
+CI still lives in Forgejo Actions on the pull mirror. Whether mirror syncs
+trigger these workflows, and how GitHub pull requests get checks, is
+unresolved; do not change CI until that is decided.
