@@ -6,7 +6,21 @@ A Fandom-style community wiki for UwU Underground. Pages are Markdown files in
 `content/wiki/`, reviewed through git and compiled into the executable. There
 are no accounts, database, or in-browser editing yet.
 
-Track work in Linear under **9 Developers (9DEV)**.
+Track work in the **uwu-underground.fans** Linear project under
+**9 Developers (9DEV)**.
+
+## Remotes
+
+This repository reverses the usual 9 Developers hosting rules:
+
+- GitHub (`github.com/9-Developers/uwu-underground.fans`) is the source of
+  truth. `origin` points there; push branches and `main` to GitHub only.
+- Pull requests are opened, reviewed, and merged on GitHub.
+- Forgejo (`git.9dev.tech/9-Developers/uwu-underground.fans`) is a pull mirror
+  that syncs from GitHub every 8 hours. Never push to it; it rejects pushes and
+  overwrites local changes on sync.
+- Link to GitHub for source, issues, and package metadata. Forgejo links are
+  only for its CI badges and Actions runs.
 
 ## Commands
 
@@ -14,6 +28,7 @@ Track work in Linear under **9 Developers (9DEV)**.
 | ---------------------------------------------------- | -------------------------------- |
 | `cargo run --locked`                                 | Build and start the local server |
 | `cargo fmt --all`                                    | Format Rust                      |
+| `cargo fmt --all -- --check`                         | Check formatting                 |
 | `cargo clippy --all-targets --locked -- -D warnings` | Strict lint checks               |
 | `cargo test --locked --all-targets`                  | Run tests                        |
 
@@ -63,3 +78,20 @@ config like `fulla.fyi/dev/local-site-lib.toml` and pass it with `--config`.
 tests, a locked build, the generated CSS check, and the pinned `9dev-site-lib`
 OTLP smoke check. `security.yml` and `release.yml` come from the Template
 repository. No deployment workflow exists yet.
+
+CI still lives in Forgejo Actions on the pull mirror, so GitHub pull requests
+currently run no build or security checks. This is a known, accepted gap: a
+separate project will report Forgejo checks on GitHub pull requests. Until it
+lands, verify each pull request before merging:
+
+1. Check out its head commit. `git status --porcelain` must print nothing; a
+   fresh checkout also works.
+2. Run `cargo fmt --all -- --check`, Clippy, and the tests.
+3. Run `git diff --exit-code -- public/main.css`. The build regenerates the
+   CSS, so a diff means the committed file is stale.
+4. If anything fails, commit and push the fix to the pull request branch and
+   start again from step 1. Local fixes that are not pushed do not reach the
+   merge.
+
+Do not add GitHub workflows or otherwise change CI. Review findings about
+missing pull request checks need no further action.
