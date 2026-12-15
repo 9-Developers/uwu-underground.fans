@@ -175,7 +175,7 @@ mod tests {
         assert_eq!(status, StatusCode::OK);
         assert!(page.contains(r#"<aside class="infobox""#));
         assert!(page.contains(r#"<nav class="toc""#));
-        assert!(page.contains(r#"href="/wiki/Category:Community""#));
+        assert!(page.contains(r#"href="/wiki/Category:Band""#));
         Ok(())
     }
 
@@ -202,10 +202,10 @@ mod tests {
             ("/wiki/Special:AllPages", r#"href="/wiki/UwU_Underground""#),
             (
                 "/wiki/Special:Categories",
-                r#"href="/wiki/Category:Community""#,
+                r#"href="/wiki/Category:Band""#,
             ),
             (
-                "/wiki/Category:Community",
+                "/wiki/Category:Band",
                 r#"href="/wiki/UwU_Underground""#,
             ),
         ] {
