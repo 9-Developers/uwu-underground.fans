@@ -7,23 +7,32 @@ on:
       - main
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   rust:
     name: Rust build
-    runs-on: rust/freebsd/amd64
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Check out repository
-        uses: https://data.forgejo.org/actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          ref: ${{ forgejo.sha }}
+
+      - name: Install Rust toolchain
+        run: rustup toolchain install
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Install build and telemetry test tools
         run: |
-          pkg install -y python3 devel/py-opentelemetry-proto
           npm install --no-save --no-package-lock @tailwindcss/cli@4.3.5 tailwindcss@4.3.5
-          echo "$PWD/node_modules/.bin" >> "$FORGEJO_PATH"
+          echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet opentelemetry-proto==1.46.1
 
       - name: Check formatting
         run: cargo fmt --all -- --check
@@ -47,7 +56,7 @@ jobs:
         run: |
           git fetch --no-tags --no-write-fetch-head --depth=1 https://git.9dev.tech/9-Developers/9dev-site-lib.git "$OTLP_CHECK_BLOB"
           git cat-file blob "$OTLP_CHECK_BLOB" > "$RUNNER_TEMP/check_otlp.py"
-          python3 "$RUNNER_TEMP/check_otlp.py" --server target/debug/uwu_underground_fans --service uwu-underground.fans \
+          "$RUNNER_TEMP/venv/bin/python" "$RUNNER_TEMP/check_otlp.py" --server target/debug/uwu_underground_fans --service uwu-underground.fans \
             --get /wiki/Main_Page '/wiki/{title}' 200 \
             --get '/wiki/Special:Search?query=private-input' '/wiki/{title}' 200 \
             --get /wiki/Private_Input '/wiki/{title}' 404 \
