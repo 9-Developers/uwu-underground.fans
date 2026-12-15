@@ -12,7 +12,7 @@ rows = [
 ]
 +++
 
-**Yulia** is the lead vocalist of [[UwU Underground]], which she calls the
+**Yulia** is the lead vocalist of [[UwU Underground]] and calls herself the
 group's "heartbeat" and den mother. She has formal vocal training and sang lead
 in several bands before joining.
 

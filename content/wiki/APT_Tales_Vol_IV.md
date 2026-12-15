@@ -15,8 +15,8 @@ rows = [
 
 ***APT Tales Vol IV: The State Eats, The People Are Meat*** is an album by
 [[UwU Underground]] in the [[APT Tales]] series, released on 7 December 2026.
-It collects new versions of earlier singles "Lazarus, Pt. 2", "Fancy Bear",
-"DoubleAgent" and "Clean".
+It collects new versions of earlier singles "Lazarus, Pt. 2" and "Fancy Bear",
+and includes the earlier singles "DoubleAgent" and "Clean" as released.
 
 ## Track listing
 
