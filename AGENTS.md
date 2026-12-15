@@ -112,7 +112,12 @@ Pull requests opened on GitHub get PR environments based on staging.
 `.railway/railway.go` (the `uwu-underground.fans` partial) manages the single
 app service: build command, start command `./uwu_underground_fans`, `/health`
 healthcheck, restart policy, `RUST_LOG`, and `DEPLOYMENT_ENVIRONMENT`. It
-preserves the `OTEL_*` variables set in the dashboard. The service's GitHub
+preserves dashboard values for `OTEL_EXPORTER_OTLP_ENDPOINT`,
+`OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_EXPORTER_OTLP_PROTOCOL`, and
+`OTEL_SERVICE_NAME`. It owns every service variable, so an apply deletes any
+other variable set in the dashboard; declare new ones in `railway.go`, and read
+the plan for deletes before applying. Non-interactive applies refuse deletes
+unless given `--confirm-destructive`. The service's GitHub
 source and branch are set in the dashboard. IaC does not manage domains;
 register them with `railway domain <domain> --port 8080 --environment <env>`
 and add the printed CNAME and TXT records to DNS. No workflow applies the
@@ -131,9 +136,17 @@ To enable production, create an empty `production` environment, then link,
 plan, and apply with `production`. Point the service at the `production`
 branch and configure the domain, DNS, and production secrets.
 
-To release, tag the commit on `main` as `vMAJOR.MINOR.PATCH`, then move the
-`production` branch to it:
+To release, tag the commit on `main` as `vMAJOR.MINOR.PATCH` and push the tag,
+which runs the release workflow. If `.railway/` changed since the last
+release, plan and apply production from the tagged commit. Then move the
+`production` branch to the tag:
 
 ```sh
+git push origin v1.2.3
+git switch --detach v1.2.3
+railway link --project 49456b3b-4619-4992-bf80-31890579d93c --environment production
+railway config plan --environment production
+railway config apply --environment production
+git switch main
 git push origin v1.2.3^{commit}:refs/heads/production
 ```
