@@ -13,6 +13,8 @@ and this project adheres to
 - Markdown wiki pages with infoboxes, categories, wiki links, tables of
   contents, and search.
 - Theme switcher and Catppuccin palette from `nine_dev_site_lib`.
+- Railway deployment: Railpack installs the pinned Tailwind CLI, and
+  `.railway/` configures the staging and production service.
 
 ### Changed
 

@@ -77,7 +77,7 @@ config like `fulla.fyi/dev/local-site-lib.toml` and pass it with `--config`.
 `.forgejo/workflows/build.yml` runs on `rust/freebsd/amd64`: formatting, Clippy,
 tests, a locked build, the generated CSS check, and the pinned `9dev-site-lib`
 OTLP smoke check. `security.yml` and `release.yml` come from the Template
-repository. No deployment workflow exists yet.
+repository. Forgejo checks do not gate Railway deployments.
 
 CI still lives in Forgejo Actions on the pull mirror, so GitHub pull requests
 currently run no build or security checks. This is a known, accepted gap: a
@@ -95,3 +95,58 @@ lands, verify each pull request before merging:
 
 Do not add GitHub workflows or otherwise change CI. Review findings about
 missing pull request checks need no further action.
+
+## Deployment
+
+Railway builds and deploys from the GitHub repository,
+`9-Developers/uwu-underground.fans`, with Railpack. `railpack.json` installs the
+pinned Tailwind CLI that `build.rs` needs; keep it in step with the CI pin.
+
+| Railway environment | Branch       | Domain                      |
+| ------------------- | ------------ | --------------------------- |
+| `staging`           | `main`       | `beta.uwu-underground.fans` |
+| `production`        | `production` | `uwu-underground.fans`      |
+
+Pull requests opened on GitHub get PR environments based on staging.
+
+`.railway/railway.go` (the `uwu-underground.fans` partial) manages the single
+app service: build command, start command `./uwu_underground_fans`, `/health`
+healthcheck, restart policy, `RUST_LOG`, and `DEPLOYMENT_ENVIRONMENT`. It
+preserves dashboard values for `OTEL_EXPORTER_OTLP_ENDPOINT`,
+`OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_EXPORTER_OTLP_PROTOCOL`, and
+`OTEL_SERVICE_NAME`. It owns every service variable, so an apply deletes any
+other variable set in the dashboard; declare new ones in `railway.go`, and read
+the plan for deletes before applying. Non-interactive applies refuse deletes
+unless given `--confirm-destructive`. The service's GitHub
+source and branch are set in the dashboard. IaC does not manage domains;
+register them with `railway domain <domain> --port 8080 --environment <env>`
+and add the printed CNAME and TXT records to DNS. No workflow applies the
+configuration; run `cd .railway && go test ./...`, then the commands below
+after changing it.
+
+```sh
+railway login
+railway link --project 49456b3b-4619-4992-bf80-31890579d93c --environment staging
+railway status
+railway config plan --environment staging
+railway config apply --environment staging
+```
+
+To enable production, create an empty `production` environment, then link,
+plan, and apply with `production`. Point the service at the `production`
+branch and configure the domain, DNS, and production secrets.
+
+To release, tag the commit on `main` as `vMAJOR.MINOR.PATCH` and push the tag,
+which runs the release workflow. If `.railway/` changed since the last
+release, plan and apply production from the tagged commit. Then move the
+`production` branch to the tag:
+
+```sh
+git push origin v1.2.3
+git switch --detach v1.2.3
+railway link --project 49456b3b-4619-4992-bf80-31890579d93c --environment production
+railway config plan --environment production
+railway config apply --environment production
+git switch main
+git push origin v1.2.3^{commit}:refs/heads/production
+```
